@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; script-src &#39;none&#39;; connect-src &#39;none&#39;; style-src &#39;sha256-9a2CJoyjaYai9/sLUeJwUSduTpMvDPYBrEHKRfngpaY=&#39;; img-src &#39;none&#39;; font-src &#39;none&#39;; base-uri &#39;none&#39;; form-action &#39;none&#39;; object-src &#39;none&#39;">
+<meta name="referrer" content="no-referrer"><title>分布式系统｜从零到独立答卷</title><style>
+:root{color-scheme:light;--paper:#f7f5ef;--card:#fffefa;--ink:#20312e;--muted:#586b65;--line:#d7dfd7;--accent:#166756;--soft:#e8f0e9;--warn:#865716;--warm:#f5ead5}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8;font-size:15px}a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:4px}a:hover{text-decoration-thickness:2px}a:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:2px}p,h1,h2,h3,blockquote{margin:0}p,li,dd,a,h1,h2,h3,blockquote{overflow-wrap:anywhere}ul,ol{padding-left:1.35em}li+li{margin-top:8px}main,article,section,nav,div{min-width:0}.page{max-width:1280px;margin:0 auto;padding:46px 56px 32px}.skip{position:absolute;left:16px;top:-100px;background:var(--ink);color:white;padding:8px 14px;z-index:5}.skip:focus{top:12px}.masthead{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-bottom:18px;border-bottom:2px solid var(--ink)}.brand{font-size:12px;font-weight:750;letter-spacing:.15em}.edition{color:var(--muted);font-size:12px;letter-spacing:.03em}.hero{padding:42px 0 34px;border-bottom:1px solid var(--line)}.eyebrow{font-size:11px;letter-spacing:.14em;color:var(--accent);font-weight:750;text-transform:uppercase}.hero h1{font-family:"Songti SC","Noto Serif CJK SC",SimSun,serif;font-size:clamp(30px,4.3vw,54px);font-weight:650;line-height:1.33;letter-spacing:-.025em;max-width:1000px;margin:12px 0 22px}.hero-meta{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;color:var(--muted);font-size:13px}.status{font-weight:650;border:1px solid #b3cdbd;border-radius:30px;background:var(--soft);color:var(--accent);padding:3px 12px}.status.partial,.status.insufficient_evidence{color:var(--warn);background:var(--warm);border-color:#dbc59f}.subject{margin-top:18px;color:var(--muted);max-width:960px}.scope{font-size:13px;margin-top:10px;color:var(--muted)}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:28px;max-width:620px;gap:18px}.metric{border-left:2px solid var(--line);padding-left:15px}.metric strong{display:block;font-size:27px;line-height:1.2;font-weight:600;font-variant-numeric:tabular-nums}.metric span{font-size:12px;color:var(--muted)}.layout{display:grid;grid-template-columns:182px minmax(0,1fr);gap:44px;padding-top:34px}.toc{position:sticky;top:24px;align-self:start;font-size:12px}.toc h2{font-size:11px;letter-spacing:.12em;color:var(--muted);margin-bottom:13px}.toc ol{list-style:none;padding:0;margin:0}.toc li+li{margin-top:2px}.toc a{display:flex;gap:12px;text-decoration:none;padding:7px 0;color:var(--muted)}.toc a:hover{color:var(--accent)}.toc .num{font-size:10px;color:var(--accent);min-width:19px;font-variant-numeric:tabular-nums}.toc .divider{margin-top:13px;padding-top:13px;border-top:1px solid var(--line)}.section{margin-bottom:38px;scroll-margin-top:24px}.section-heading{display:flex;align-items:baseline;gap:12px;margin-bottom:18px;padding-bottom:11px;border-bottom:1px solid var(--line)}.section-heading h2{font-size:21px;font-weight:650;letter-spacing:-.02em}.section-number{font-size:11px;color:var(--accent);font-weight:650;letter-spacing:.05em}.lede{background:var(--soft);border-top:3px solid var(--accent);padding:24px 26px}.lede h2{font-size:20px;margin:4px 0 15px}.lede .intro-note{color:var(--muted);font-size:12px;margin-bottom:16px}.overview-item+.overview-item{border-top:1px solid #cadbce;padding-top:15px;margin-top:15px}.overview-item h3{font-size:12px;font-weight:650;color:var(--accent);margin-bottom:5px}.prose p+p{margin-top:18px}.paragraph{font-size:15px;line-height:1.95}.paragraph .kind{display:inline-block;font-size:10px;font-weight:700;color:var(--accent);border:1px solid #aecabd;padding:0 6px;margin-right:7px;vertical-align:2px;line-height:1.65}.paragraph .kind.inference{color:var(--warn);border-color:#cbb588}.citations{white-space:nowrap;font-size:11px;line-height:0;vertical-align:super;margin-left:3px}.citations a{padding:0 3px;text-decoration:none}.muted{color:var(--muted)}.small{font-size:12px}.empty{padding:20px 22px;border:1px dashed #bdcabe;color:var(--muted);background:#f1f3ec}.cards{display:grid;gap:15px}.audit-card,.evidence-card{padding:20px 22px;background:var(--card);border:1px solid var(--line);border-radius:3px}.card-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}.card-label{font-size:11px;color:var(--muted);letter-spacing:.02em}.confidence{font-size:11px;font-weight:650;color:var(--accent);padding:1px 8px;border:1px solid #c6d9ca;border-radius:20px;white-space:nowrap}.confidence.low,.confidence.unknown{color:var(--warn);border-color:#d8c39c;background:#faf3e6}.audit-card h3{font-size:15px;font-weight:650;margin-bottom:6px}.reason{font-size:13px;color:var(--muted)}.caveat{font-size:13px;margin-top:10px;padding:10px 13px;border-left:2px solid #bd9357;background:#fbf5e9}.caveat strong{font-size:11px;color:var(--warn)}.caveat ul{margin:3px 0 0}.evidence-card:target,.source:target{outline:2px solid var(--accent);outline-offset:3px}.evidence-card blockquote{font-family:"Songti SC",SimSun,serif;font-size:17px;line-height:1.8;padding:5px 0 5px 17px;border-left:2px solid #8bac98;margin:11px 0 13px;white-space:pre-wrap}.evidence-meta{display:flex;gap:8px 20px;flex-wrap:wrap;color:var(--muted);font-size:12px}.evidence-claim{font-size:13px;color:var(--muted);margin-top:8px}.pending{list-style:none;padding:0;margin:0}.pending li{border-left:2px solid #b99557;padding:0 0 0 16px;margin:18px 0}.pending h3{font-size:15px;font-weight:600}.pending p{font-size:13px;color:var(--muted);margin-top:4px}.sources{list-style:none;padding:0;margin:0}.source{padding:17px 0;border-bottom:1px solid var(--line)}.source:first-child{padding-top:0}.source h3{font-size:14px;font-weight:600}.source-number{font-size:12px;color:var(--muted);margin-right:8px;font-variant-numeric:tabular-nums}.source-meta{display:flex;gap:4px 14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:5px}.source-domain{font-size:11px;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}.source-limit{font-size:11px;color:var(--warn)}.limit-box{border-top:2px solid var(--line);padding:20px 0 0;font-size:12px;color:var(--muted)}.limit-box h2{font-size:14px;color:var(--ink);margin-bottom:9px}.limit-box ul{margin:10px 0 0}.footer{display:flex;justify-content:space-between;gap:20px;margin-top:25px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}.footer span:last-child{text-align:right}
+@media(max-width:900px){.page{padding:30px}.layout{grid-template-columns:145px minmax(0,1fr);gap:25px}.hero{padding-top:30px}.toc{font-size:11px}}
+@media(max-width:680px){.page{padding:22px 18px}.masthead{align-items:baseline;gap:10px}.brand{font-size:10px;letter-spacing:.08em}.edition{font-size:10px}.hero{padding:28px 0}.hero h1{font-size:32px}.hero-meta{gap:8px 12px}.layout{display:block;padding-top:22px}.toc{position:static;margin-bottom:26px;border-bottom:1px solid var(--line);padding-bottom:15px}.toc ol{display:flex;flex-wrap:wrap;gap:2px 17px}.toc a{padding:3px 0}.toc .divider{margin:0;padding:0;border:0}.toc .num{display:none}.toc h2{margin-bottom:7px}.metrics{gap:8px}.metric{padding-left:10px}.metric strong{font-size:24px}.metric span{font-size:11px}.lede,.audit-card,.evidence-card{padding:18px}.section-heading h2{font-size:20px}.footer{display:block}.footer span{display:block}.footer span:last-child{text-align:left;margin-top:3px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{@page{size:A4;margin:17mm 16mm}html,body{background:white;color:#15231e;font-size:10pt;scroll-behavior:auto}.page{max-width:none;padding:0}.skip,.toc{display:none}.layout{display:block;padding-top:20px}.hero{padding:22px 0}.hero h1{font-size:27pt}.masthead{padding-bottom:10px}.section{margin-bottom:22px}.section-heading h2{font-size:15pt}.paragraph{font-size:10.5pt;line-height:1.8}.section-heading,.card-top,h2,h3{break-after:avoid}.audit-card,.evidence-card,.source,.pending li,.metric{break-inside:avoid}.lede{background:#f3f6f2;padding:17px}.audit-card,.evidence-card{padding:14px}.citations a{color:#15231e}.hero-meta,.subject,.scope,.limit-box{font-size:9pt}.metrics{margin-top:18px}.metric strong{font-size:20pt}.source-domain{display:block}.footer{font-size:8pt}a{color:#15231e;text-decoration:none}.evidence-card:target,.source:target{outline:none}}
+
+/* Markdown and source appendices use the same report palette and spacing. */
+.prose hr{border:0;border-top:1px solid var(--line);margin:24px 0}
+.prose>p,.prose>ul,.prose>ol,.prose>blockquote,.prose>pre,.prose>.table-scroll{margin:16px 0}.prose>h3,.prose>h4,.prose>h5,.prose>h6{margin:24px 0 12px;line-height:1.5;overflow-wrap:anywhere}.prose>h1,.prose>h2{font-size:21px;margin:26px 0 16px}.prose pre{padding:18px;background:var(--soft);border:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere}.prose code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.88em;background:var(--soft);padding:2px 5px}.prose pre code{padding:0}.prose blockquote{padding:10px 18px;border-left:2px solid #8bac98;background:var(--card);color:var(--muted)}.table-scroll{max-width:100%;overflow:auto;margin:20px 0}.table-scroll table{width:100%;border-collapse:collapse;font-size:13px}.table-scroll th,.table-scroll td{padding:12px 15px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;overflow-wrap:anywhere}.table-scroll th{background:var(--soft);font-weight:650;color:var(--accent)}.table-scroll td{background:var(--card)}.raw-appendix pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;background:var(--card);padding:18px;border:1px solid var(--line)}.raw-appendix summary{cursor:pointer;font-weight:650;color:var(--accent)}.raw-appendix summary:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+@media(max-width:680px){.table-scroll th,.table-scroll td{padding:9px 10px}.prose pre{padding:13px}}
+@media print{.table-scroll{overflow:visible}.table-scroll table{table-layout:fixed}.table-scroll tr{break-inside:avoid}.table-scroll th,.table-scroll td{padding:6px 8px}.raw-appendix{display:block}.raw-appendix summary{display:none}.raw-appendix::details-content{display:block}}
+</style></head>
+<body><a class="skip" href="#main">跳到报告正文</a><div class="page"><div class="masthead"><span class="brand">DEEP RESEARCH / 研究简报</span><span class="edition">资料 · 证据 · 判断</span></div>
+<header class="hero"><p class="eyebrow">Research brief / 调研报告</p><h1>分布式系统｜从零到独立答卷</h1></header><div class="layout"><nav class="toc" aria-label="报告目录"><h2>阅读导航 / CONTENTS</h2><ol><li><a href="#overview"><span class="num">—</span>研究概览</a></li><li><a href="#chapter-1"><span class="num">01</span>00　先读懂一张卷子</a></li><li><a href="#chapter-2"><span class="num">02</span>01　时间戳｜用一张表算两套钟</a></li><li><a href="#chapter-3"><span class="num">03</span>02　多播｜拿到消息后要不要等</a></li><li><a href="#chapter-4"><span class="num">04</span>03　共识｜数消息、证终止、辨模型</a></li><li><a href="#chapter-5"><span class="num">05</span>04　MapReduce｜先手算，再填 Go</a></li><li><a href="#chapter-6"><span class="num">06</span>05　云计算｜先判断谁管什么，再判断谁能用</a></li><li><a href="#chapter-7"><span class="num">07</span>06　物理时间与系统模型｜选择题先排掉绝对说法</a></li><li><a href="#chapter-8"><span class="num">08</span>07　副本与一致性｜先找题目到底要保证什么</a></li><li><a href="#chapter-9"><span class="num">09</span>08　CAP 与 CRDT｜用一次断网推导答案</a></li><li><a href="#chapter-10"><span class="num">10</span>09　闭卷模拟｜单选 25 × 2 分</a></li><li><a href="#chapter-11"><span class="num">11</span>10　闭卷模拟｜大题 5 × 10 分</a></li><li><a href="#chapter-12"><span class="num">12</span>11　对答案｜错一道，回到对应节重做</a></li><li><a href="#chapter-13"><span class="num">13</span>12　进场前｜盖住右列口述一轮</a></li></ol></nav><main id="main" tabindex="-1"><article><section class="section lede" aria-labelledby="overview"><p class="eyebrow">At a glance</p><h2 id="overview">研究概览</h2><div class="prose"><p>天津大学 · 2440186　/　五类大题精讲　/　智慧树 10 题拆解　/　100 分自测</p>
+<p><strong>第一遍先别翻教材。</strong> 拿一张纸，从第 01 节开始算。看到例题先遮住答案；能在空白纸上重新写出中间步骤，才算学会。若只想先拿到一批确定的分，先做 05 云模型、04 词频、06 NTP，再回到 01 和 02。</p></div></section><section class="section prose" aria-labelledby="chapter-1"><div class="section-heading"><span class="section-number">01</span><h2 id="chapter-1">00　先读懂一张卷子</h2></div><div class="prose"><p><a href="https://github.com/superpung/TJU-CourseSharing/tree/main/2440186_%E5%88%86%E5%B8%83%E5%BC%8F%E7%B3%BB%E7%BB%9F" target="_blank" rel="noopener noreferrer">课程目录与学期</a> 标注为 <strong>25261 学期 · 赵来平</strong>。<a href="https://github.com/superpung/TJU-CourseSharing/blob/main/2440186_%E5%88%86%E5%B8%83%E5%BC%8F%E7%B3%BB%E7%BB%9F/%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99.md" target="_blank" rel="noopener noreferrer">复习资料</a> 开头列的是 25 道选择 × 2 分、5 道大题 × 10 分。以下照这个结构训练，不能据此确认你这次的命题。资料把 Gossip、Raft、泛云计算基础列为不考，除非本学期另有通知，先不投入时间。</p>
+<div class="table-scroll"><table><thead><tr><th>卷面信号</th><th>第一笔写什么</th><th>过关标准</th></tr></thead><tbody><tr><td>事件、发送、接收</td><td>画 P1、P2、P3 三条线</td><td>同时算标量和向量，解释并发</td></tr><tr><td>消息到达、能否交付</td><td>圈发送者下标</td><td>逐项验两条式子，缓冲后重检</td></tr><tr><td>选主、证明、故障</td><td>写模型和故障上限</td><td>数边数、写出无故障轮证明</td></tr><tr><td>Go 填空、词频</td><td>画 单词 → 一串计数 → 总和</td><td>独立写 append 和字符串转换</td></tr><tr><td>企业场景</td><td>先问谁管 OS，再问谁用资源</td><td>服务、部署分两条作答</td></tr></tbody></table></div>
+<p><a href="https://github.com/superpung/TJU-CourseSharing/blob/main/2440186_%E5%88%86%E5%B8%83%E5%BC%8F%E7%B3%BB%E7%BB%9F/%E4%B9%A0%E9%A2%98.md" target="_blank" rel="noopener noreferrer">智慧树习题</a> 分两组。本文用甲 1–4、乙 1–6 保留原顺序编号，方便回查。甲组的 25 分是习题标注，别当成期末分值。文末模拟卷是新编练习，参考解和自评分不是官方评分细则。依据为两份 Markdown 和课件目录，未逐页核验 PDF。</p>
+<h3>零基础只需先理解一个例子</h3>
+<p>你点“下单”，北京机器记下订单，天津机器保存副本，另一个服务负责扣库存。三台机器各有内存、各有表、各走各的钟，互相只能靠消息。现在北京发出了“订单成功”，天津还没收到，你能推断什么？</p>
+<ul><li>北京先发，天津才能收到。这是一条 <strong>因果边</strong>。两台机器屏幕上显示的时间却可能反过来。</li><li>天津暂时没回复，可能慢、断网、宕机，甚至已经处理完但回包丢了。<strong>超时只是没等到答案。</strong></li><li>天津必须先看到订单才能展示发货通知。这叫 <strong>交付顺序</strong>。网络层拿到消息，不等于应用可以使用。</li><li>两地读到不同状态是 <strong>副本一致性</strong> 问题；扣库存和建订单要么都做要么都不做是 <strong>原子提交</strong> 问题；选出唯一调度者是 <strong>选举</strong> 问题。</li></ul>
+<p>下文 P 是进程（独立执行者），m 是消息，N 是节点总数，f 是最多出故障的节点数。向量从左到右固定对应 P1、P2、P3，别按事件出现顺序换列。</p></div></section><section class="section prose" aria-labelledby="chapter-2"><div class="section-heading"><span class="section-number">02</span><h2 id="chapter-2">01　时间戳｜用一张表算两套钟</h2></div><div class="prose"><p><strong>解题顺序：先连箭头，再算数。</strong> 同一进程从上到下连线；每条消息从发送连到接收；沿箭头走得通就是发生在先（→），两边都走不通就是并发。并发不等于现实里同时发生。</p>
+<div class="table-scroll"><table><thead><tr><th>事件</th><th>Lamport 标量 L</th><th>向量 V</th></tr></thead><tbody><tr><td>本地动作</td><td>自己的 L 加 1</td><td>只给自己的格子加 1</td></tr><tr><td>发消息</td><td>先加 1，把新 L 发出</td><td>自己格加 1，发送此时的向量快照</td></tr><tr><td>收消息</td><td>取本地和来信的较大值，再加 1</td><td>逐格取最大，再给接收者那一格加 1</td></tr></tbody></table></div>
+<p>为什么接收还要加一？接收本身也算一次事件。假如本地已经数到 8，收到标号 3 的消息，必须算成 9，不能退回 4。向量则像三本账：从别人处听说了 P1 的第 5 件事，就把自己对 P1 的认识至少更新到 5。</p>
+<h3>乙 3、乙 4｜补全残缺题干再算</h3>
+<p>原文乙 3 说有六步却只列 a–c，乙 4 多处下标缺失。以下是<strong>示范假设</strong>：A 为 P1 本地，B 为 P1 发给 P2，C 为 P3 本地，D 为 P2 收，E 为 P2 发给 P3，F 为 P3 收。初值全零。乙 3 若按 P1 本地、P1 发、P2 收，则 a、b、c 分别为 1、2、3；其他三步原文没有，无法唯一作答。</p>
+<div class="table-scroll"><table><thead><tr><th>事件</th><th>该进程的 L</th><th>该进程的 V</th><th>理由</th></tr></thead><tbody><tr><td>A · P1 本地</td><td>1</td><td>[1,0,0]</td><td>第一格加一</td></tr><tr><td>B · P1 发 m1</td><td>2</td><td>[2,0,0]</td><td>这就是 m1 携带的值</td></tr><tr><td>C · P3 本地</td><td>1</td><td>[0,0,1]</td><td>P3 没见过 m1</td></tr><tr><td>D · P2 收 m1</td><td>max(0,2)+1=3</td><td>[2,1,0]</td><td>合并得 [2,0,0]，第二格加一</td></tr><tr><td>E · P2 发 m2</td><td>4</td><td>[2,2,0]</td><td>第二格再加一</td></tr><tr><td>F · P3 收 m2</td><td>max(1,4)+1=5</td><td>[2,2,2]</td><td>合并得 [2,2,1]，第三格加一</td></tr></tbody></table></div>
+<p><strong>判关系写法：</strong> 若 X 每一格都 ≤ Y 且至少一格严格小，则 X → Y。A 第一格大于 C，第三格小于 C，互不可比，故并发。B 的 L=2 大于 C 的 1，二者仍然并发！所以 L 小不能反推因果。若题目要求人为排成全序，可按 (L,进程编号) 排，平局按编号打破，这不产生新的因果。</p>
+<h3>复习资料第 4 章｜故意把第一步写在最后</h3>
+<p>P1 发给 P2，P2 收后发给 P3，P3 收后发回 P1，P1 收。补充：P1 第一次发送前有一次本地事件。先把这句移到开头！七步连成一条链，L 依次为 1、2、3、4、5、6、7。向量依次为：</p>
+<pre><code>P1 本地 [1,0,0] → 发 [2,0,0]
+P2 收   [2,1,0] → 发 [2,2,0]
+P3 收   [2,2,1] → 发 [2,2,2]
+P1 收   [3,2,2]</code></pre>
+<p><strong>自查：</strong> 最终 P1 自己做了三件事，第一格必须是 3。不要把上一题的独立事件 C 带进这条链。</p></div></section><section class="section prose" aria-labelledby="chapter-3"><div class="section-heading"><span class="section-number">03</span><h2 id="chapter-3">02　多播｜拿到消息后要不要等</h2></div><div class="prose"><p>群聊里甲先发“明天考试”，乙看到后回“收到”，丙独立发“有人带笔吗”。网络可以把回复先送到你手机。<strong>收到</strong>是进入缓冲区，<strong>交付</strong>是聊天框真的显示。</p>
+<div class="table-scroll"><table><thead><tr><th>规则</th><th>约束对象</th><th>用反例记</th></tr></thead><tbody><tr><td>FIFO</td><td>同一人先发的必须先交付</td><td>乙的回复先于甲的原文，不一定违反 FIFO</td></tr><tr><td>因果序</td><td>原文必须在回复前；同一人的顺序也要守</td><td>丙的独立消息在不同手机位置可以不同</td></tr><tr><td>全序</td><td>任意两条共同交付的消息，相对次序处处相同</td><td>大家都先显示回复再显示原文，仍可满足纯全序</td></tr></tbody></table></div>
+<p>因果序推出 FIFO，反向不成立。因果序和纯全序互不推出。要让并发消息也排成一样，可用定序器分配全局号，按连续号码交付。</p>
+<h3>乙 5｜两个条件都得写，不能只写结论</h3>
+<p>这里的向量 <strong>数已交付的广播条数</strong>，不同于 01 数本地事件。设本地 V，消息 M 来自 Pj。第一关看发送者：<code>M[j] = V[j] + 1</code>。第二关看其余所有 k：<code>M[k] ≤ V[k]</code>。前者防同源跳号，后者防跨源依赖缺失。</p>
+<p>题给 P3 本地 [2,0,0]，来信来自 P2，带 [2,3,0]。① 第二格 3 ≠ 0+1，缺 P2 的第 1、2 条。② 第一格 2≤2，第三格 0≤0，通过。<strong>两关必须同时成立，所以暂存，不能交付，也不更新 V。</strong></p>
+<h3>复习资料第 4 章｜题目改变一点就会考缓冲区</h3>
+<p>P3 当前 [2,4,1]。先收到 P1 的 B=[4,4,1]，后收到 P1 的 A=[3,4,1]。B 的 4≠3，先等。A 满足 3=2+1、4≤4、1≤1，交付后改为 [3,4,1]。重查 B，4=3+1，其余相等，交付后为 [4,4,1]。</p>
+<p>若从原状态改收 P2 的 [2,6,1]，缺第 5 条。若改收 P1 的 [3,5,1]，来源连续却缺 P2 的第 5 条。<strong>交付只推进来源那格，不额外给 P3 加一。</strong></p></div></section><section class="section prose" aria-labelledby="chapter-4"><div class="section-heading"><span class="section-number">04</span><h2 id="chapter-4">03　共识｜数消息、证终止、辨模型</h2></div><div class="prose"><p><strong>先分清三件事。</strong> 选举回答“谁主持”；共识回答“大家决定哪个值”；原子提交回答“一笔跨节点事务能不能全部生效”。多数派是很多协议使用的工具，不是共识的定义。即便选出了主持人，也没自动解决事务提交。</p>
+<h3>甲 1｜单发起者环选举</h3>
+<p>单向环、ID 唯一，每沿边发一次算 1 条。发起者送出自己的 ID。节点看到更大 ID 就转发；更小则由尚未参选的自己替换；自己的 ID 转回来，说明它已走过所有节点且没人更大，自己胜出，再发 Elected 绕完整一圈。</p>
+<pre><code>顺时针： 9 → 2 → 5 → 1 → 7 → 回到 9
+从 2 发起：2 → 5 → 1 → 7 → 9     4 跳（沿途候选可替换）
+最大号竞选：9 → 2 → 5 → 1 → 7 → 9  5 跳
+公布结果：  9 → 2 → 5 → 1 → 7 → 9  5 跳</code></pre>
+<p>设发起者顺着消息方向到最大号距离 d，总数 <strong>d + N + N</strong>。最大号自己发起 d=0，最好 2N。最大号的顺时针下一站发起 d=N−1，最坏 3N−1，例中 14 条。资料的邻居方位文字有歧义，以实际箭头数边。若多个节点同时发起，不能直接套这个式子。</p>
+<p><strong>第二问写法：</strong> 活性要求正确节点最终能选定并得知领导者。分区把闭环断成两段，候选或公告无法绕回，协议可能一直等，故活性无法保证。题中是两条弧，不是两个新环，不能直接说一定选出两位领导者。</p>
+<h3>复习资料第 7 章｜为什么同步共识跑 f+1 轮就够</h3>
+<p>假设同步轮次、可靠链路、至多 f 个崩溃停止故障，节点可在一轮中途只发给部分人。每个节点最初集合里只有自己提的值；每轮把已知全集发给所有人，接收后取并集；最后统一选最小值。例：A 提 1，B 提 4，C 提 6。A 第一轮只告诉 B 就停机。若一轮结束就选，B 选 1、C 选 4；第二轮 B 会把 1 补给 C。</p>
+<p><strong>考场证明按四句写：</strong></p>
+<ol start="1"><li>最多 f 次崩溃分布在 f+1 轮中，至少一轮没有新崩溃。</li><li>该轮开始时仍活着的所有节点都完成发送，轮末每个存活者得到同一个并集。</li><li>后续崩溃只会减少发送者，已停机者不再出现，没有新提案；存活者集合中的值保持一致。因此同一确定规则得到相同决定（协议一致性）。</li><li>所选值来自原始提案（有效性），轮次固定且同步有时限，正确节点最终决定（终止性）。</li></ol>
+<p><strong>不能删的前提：</strong> 若消息可以无限慢，就不能说“这一轮结束时已收齐”。纯异步中即使只允许一次崩溃，确定性共识也无法保证每次执行都终止；这不等于所有执行都无法完成。</p>
+<h3>乙 1｜崩溃与拜占庭为什么不同</h3>
+<p>Crash-stop 在故障前遵守协议，停后不再行动。Crash-recovery 可以重启，通常丢失易失内存，靠稳定存储恢复。Byzantine 允许任意行为，例如同时告诉甲“选 1”、告诉乙“选 2”。两将军问题关注链路可能丢最后一次确认，拜占庭问题关注节点本身不可信。</p>
+<p><strong>经典同步口头消息模型（无不可伪造的转发签名）：N≥3f+1。</strong> 直觉：三人中一人可说谎，接收者听到“我收到的是 0，另一人声称收到 1”，无法区分是发送者对两人说了不同的话，还是另一接收者谎报。若 N≤3f，把节点分成三组，每组不超过 f，让一个模拟者代表一组，一组作恶仍在容错限内，就会退化为三人容一错的无解问题。</p>
+<p>另一个记法：若用 N−f 张票构成证书，两个证书至少重叠 N−2f 人。为保证重叠中有诚实节点，需 N−2f&gt;f，故 N&gt;3f。这是交集直觉，不是所有模型的通用证明。f=2 至少 7 台；10 台最多容忍 ⌊(10−1)/3⌋=3 个。</p></div></section><section class="section prose" aria-labelledby="chapter-5"><div class="section-heading"><span class="section-number">05</span><h2 id="chapter-5">04　MapReduce｜先手算，再填 Go</h2></div><div class="prose"><p><strong>Map 拆，Shuffle 搬，Sort 排并分组，Reduce 按组算。</strong> 就像两人各读一张纸，读到一个词就写一张“词名、1”的便签；框架把同名便签放在一摞；最后逐摞加总。一个 Reduce 任务也会对多个不同的 key 分别调用函数。</p>
+<h3>甲 2｜原输入逐行演算</h3>
+<pre><code>Split 1: Hello Hadoop Hello
+Map 1:   (Hello,1) (Hadoop,1) (Hello,1)
+Split 2: Hello World
+Map 2:   (Hello,1) (World,1)
+
+Shuffle + Sort 后，单个 Reducer 依次处理：
+(Hadoop, [1])      → (Hadoop, 1)
+(Hello,  [1,1,1])  → (Hello, 3)
+(World,  [1])      → (World, 1)</code></pre>
+<p><strong>别把右边的 3 写成 Reduce 的输入。</strong> 默认未做本地合并。只统计大写 H 开头的词，应在 Map 发出前过滤，省去 World 的序列化、网络搬运和排序。反过来，若只要总次数 ≥ 3 的词，应在全局聚合后过滤；两个分片内的 Hello 都不到 3，提前过滤会误删。</p>
+<h3>Go 填空｜先读懂类型，再默写循环</h3>
+<p><code>[]string</code> 是一串字符串，<code>[]KeyValue</code> 是键值对切片。<code>:=</code> 声明并赋值，<code>range</code> 依次给下标和值，<code>_</code> 丢掉不用的返回值。题中计数是合法数字字符串，所以示范忽略转换错误。下面按复习资料的接口写，非字母算分隔符。</p>
+<pre><code>package wc
+
+import (
+    &quot;strconv&quot;
+    &quot;strings&quot;
+    &quot;unicode&quot;
+)
+
+type KeyValue struct { Key, Value string }
+
+func mapF(filename, contents string) []KeyValue {
+    words := strings.FieldsFunc(contents, func(r rune) bool {
+        return !unicode.IsLetter(r)
+    })
+    var kva []KeyValue
+    for _, w := range words {
+        kva = append(kva, KeyValue{Key: w, Value: &quot;1&quot;})
+    }
+    return kva
+}
+
+func reduceF(key string, values []string) string {
+    sum := 0
+    for _, v := range values {
+        n, _ := strconv.Atoi(v)
+        sum += n
+    }
+    return strconv.Itoa(sum)
+}</code></pre>
+<p><strong>变式：</strong> 只要 H 开头，在 append 前写 <code>if !strings.HasPrefix(w, &quot;H&quot;) { continue }</code>。忽略大小写则发出前统一 <code>w = strings.ToLower(w)</code>。如果各 Map 先局部求和，Reduce 可能收到 <code>[&quot;2&quot;,&quot;1&quot;]</code>，<code>len(values)</code> 只得到 2，累加才是 3。平均数更不能直接平均各组均值，要传 (总和,数量)，合并后再相除。</p>
+<h3>GFS / HDFS｜问为什么不让中心节点转发数据</h3>
+<p>廉价机器多，局部故障是常态；面向大文件、流式读和追加，优先高吞吐。GFS 的 Master、HDFS 的 NameNode 管文件名、块映射和位置；ChunkServer、DataNode 保存真实字节。客户端先问位置，再直连数据节点，避免所有流量挤过元数据节点。</p>
+<p>大块让块数和元数据减少，顺序传输时减少寻址；小文件太多仍占元数据。按 GFS 经典 64 MiB 块举例，130 MiB 要向上取整为 3 块，三副本共 9 个块副本。HDFS 块大小可配置。经典 HDFS 三副本示例：一份本地，第二份跨机架，第三份与第二份同架不同机，兼顾整架故障与跨架带宽。</p></div></section><section class="section prose" aria-labelledby="chapter-6"><div class="section-heading"><span class="section-number">06</span><h2 id="chapter-6">05　云计算｜先判断谁管什么，再判断谁能用</h2></div><div class="prose"><div class="table-scroll"><table><thead><tr><th>服务模型</th><th>用户拿到什么</th><th>题干关键词和给分理由</th></tr></thead><tbody><tr><td>IaaS 基础设施即服务</td><td>虚拟机、网络、磁盘</td><td>自行管理操作系统、安装数据库，控制多、运维多</td></tr><tr><td>PaaS 平台即服务</td><td>托管运行环境</td><td>上传自己的应用，平台管 OS 和运行时</td></tr><tr><td>SaaS 软件即服务</td><td>可直接使用的成品</td><td>登录使用考勤或邮箱，用户主要管数据和配置</td></tr></tbody></table></div>
+<p><strong>部署模型是另一条轴。</strong> 公有云面向公众提供；私有云供单个组织专用，未必在自家机房；社区云由有共同合规或行业要求的多个组织专用；混合云把不同云环境联通，支持数据或应用协作。不要拿“公有云”回答服务模型。</p>
+<h3>复习资料第 10 章｜可直接仿写的场景答案</h3>
+<p>财务数据要求严格控制，前端有突发全球访问。采用混合云：财务核心放私有云，便于自主设置权限、审计和数据边界；前端放公有云，按需弹性扩缩，应对峰值。两者通过受控接口交换必要信息。只写“私有云更安全”不说明控制手段，理由不充分。</p>
+<p>运维租 100 台 Linux 主机自装软件 → IaaS；研发只传 Java 代码 → PaaS；人事直接使用在线考勤 → SaaS。<strong>反例：</strong> 学校包下专属环境，教师打开现成系统录成绩，服务是 SaaS，若底层云仅该校专用，部署是私有云。五个补充词：按需自助、广泛网络访问、资源池化、快速弹性、可计量。</p></div></section><section class="section prose" aria-labelledby="chapter-7"><div class="section-heading"><span class="section-number">07</span><h2 id="chapter-7">06　物理时间与系统模型｜选择题先排掉绝对说法</h2></div><div class="prose"><h3>乙 2｜NTP 四时间戳</h3>
+<p>A 想校准到 B。把同一分钟的时刻都换成毫秒，按真实动作编号，不要纠结原文丢失的下标。T1、T4 在 A 上，T2、T3 在 B 上。</p>
+<pre><code>A 发 T1=100 ─────────→ B 收 T2=120
+                        B 处理 10 ms
+A 收 T4=170 ←───────── B 发 T3=130</code></pre>
+<ol start="1"><li>先算往返网络延迟 δ = (T4−T1)−(T3−T2) = 70−10 = <strong>60 ms</strong>。要减去 B 自己处理的时间。</li><li>假设来回路径对称，单程 30 ms。响应到 A 时，估计 B 已走到 130+30=160 ms。A 显示 170，快了 10 ms。</li><li>用式子复核，B 相对 A 的偏移 θ = [(T2−T1)+(T3−T4)]/2 = (20−40)/2 = <strong>−10 ms</strong>。目标时刻 T4+θ = <strong>10:00:00.160</strong>。负号表示往回校，实际系统可以慢慢调频，不必让表直接倒走。</li></ol>
+<p><strong>验算技巧：</strong> 只问 δ 不除 2，问单程估计才除以 2。若把 T2、T3 同时加 20，δ 不变，θ 增加 20。上下行不对称时偏移只是估计。</p>
+<h3>前三章的辨析卡</h3>
+<div class="table-scroll"><table><thead><tr><th>考词</th><th>能排掉什么错误选项</th></tr></thead><tbody><tr><td>共享内存 / 消息传递</td><td>NUMA 访问代价不同但仍共享地址空间；独立节点不能直接解引用对方指针</td></tr><tr><td>RPC 远程过程调用</td><td>客户端存根把参数序列化，服务端存根反序列化再调用；可复制内容并回传修改值，注意字节序。调用语法相似不等于故障相同</td></tr><tr><td>带宽 / 时延</td><td>卡车一次运很多硬盘，平均吞吐高，但第一份数据要等车到。网页交互看延迟，批量备份重吞吐</td></tr><tr><td>可用率</td><td>SLO 是目标，SLA 是服务协议。年停机预算=365×24×60×(1−可用率)。99.9% 为 525.6 分钟，99.999% 为 5.256 分钟</td></tr><tr><td>同步 / 异步</td><td>同步有已知通信和处理耗时上界；异步缺少已知上界，超时不能证明崩溃。部分同步可在未知时刻后恢复有界</td></tr><tr><td>公平丢包</td><td>持续重发且端点正常，最终能送达；不保证发一次就到，也不保证固定期限</td></tr><tr><td>漂移 / 偏移</td><td>漂移是走速差，偏移是当前读数差。20 ppm 一天最多偏 86400×20/百万=1.728 秒，两钟反向可差两倍</td></tr><tr><td>墙钟 / 单调钟</td><td>记录日期用墙钟，算耗时用同机单调钟。墙钟可能回拨；不同机器的单调钟不能直接比较</td></tr><tr><td>UTC 与校时</td><td>TAI 基于原子时，UTC 用闰秒协调地球自转，smear 把调整摊开。Stratum 0 是参考源，1 直接连接。资料举例小偏差微调、中偏差跳变、极大偏差告警，125 ms 和 1000 s 是示例配置，不是普适定律</td></tr></tbody></table></div></div></section><section class="section prose" aria-labelledby="chapter-8"><div class="section-heading"><span class="section-number">08</span><h2 id="chapter-8">07　副本与一致性｜先找题目到底要保证什么</h2></div><div class="prose"><p>副本是同一份数据放多处，分片是不同部分分开存。假设你把头像从白色改成黑色，北京已更新，天津还没更新。下面四句保证不同：</p>
+<ul><li><strong>读己之写</strong>：你自己再打开不会看到比自己那次写更旧的状态。别人不一定。</li><li><strong>单调读</strong>：你看过新版，下一次不能退回更老版本。它本身不保证第一次就看见自己的写。</li><li><strong>线性一致</strong>：每个操作好像在调用到返回之间某个瞬间完成，且保留真实时间上不重叠操作的先后。写已成功返回、没有更新写，随后任何人的读都不能看到旧值。并发读写则可能有多种合法顺序。</li><li><strong>最终一致</strong>：停止更新并恢复通信后，副本最终收敛。ACID 的 C 另指业务不变量，例如转账前后总额不变。</li></ul>
+<h3>乙 6｜仲裁题先画两个集合</h3>
+<p>W 是成功写所需确认数，R 是读要等的回复数。如果 N=5，写到了 {1,2}，读只问 {3,4,5} 就可能全部落空。因此必须 <strong>W+R&gt;N</strong>，才强制读集合撞上写集合。读要按可比较的版本号选最新；单凭交集不能解决所有并发和未完成写。</p>
+<ol start="1"><li>W=2，R&gt;5−2，最小 <strong>R=4</strong>。等于 3 正好能错开。</li><li>挂两台只剩三台，能继续写要求 <strong>W≤3</strong>。题中“至少”方向不严谨。若只求写可用，正整数最小 1，配 R=5，但此时挂两台读不了。若要求读写均可用，R、W 均≤3 且和至少 6，唯一 <strong>W=R=3</strong>。若另要求任意两个写集合也相交，2W&gt;5 也推出 W≥3。</li></ol>
+<p><strong>迁移：</strong> 读可容 N−R 台崩溃，写可容 N−W 台，两者均能工作取较小值。读一写全 W=N、R=1，读轻写重；多数派用 ⌊N/2⌋+1，偶数 N 别取正好一半。</p>
+<h3>甲 4｜ABD 为什么读完还得写</h3>
+<p>ABD 用版本标签和值模拟一个线性一致的读写寄存器。查询多数派，选最大标签；再把这个标签和值发回，等多数确认后才返回。副本不让旧标签覆盖新标签。关键在于<strong>正在进行的写可能只到了一台</strong>。</p>
+<div class="table-scroll"><table><thead><tr><th>时刻</th><th>副本 A、B、C</th><th>发生了什么</th></tr></thead><tbody><tr><td>起初</td><td>旧、旧、旧</td><td>写者发出新版，仅 A 收到，写暂停</td></tr><tr><td>读 1</td><td>新、旧、旧</td><td>问 A、B，若不写回就返回新</td></tr><tr><td>读 2</td><td>新、旧、旧</td><td>读 1 返回后才问 B、C，返回旧</td></tr></tbody></table></div>
+<p>读 1 若已看见新，写就必须排在读 1 前。读 2 在读 1 之后且没有其他写，不能又看到旧。写回多数后，后来任一多数派与之相交，至少能见到该版本或更新版本。N=5，多数为 3，<strong>可容忍 2 台崩溃仍能读写</strong>，前提是存活多数最终可通信。失去多数时可能无法完成，不意味着必然返回错误数据。</p>
+<p><strong>区别：</strong> 普通读修复在读时顺便修落后副本，反熵是后台定期比较；ABD 写回在返回前必须满足协议条件。普通 ABD 寄存器提供读、写；CAS 是“仅当当前值等于预期值才原子替换”，不能拆成普通读再写，否则两人可能同时读到同一旧值。确定性状态机复制要求初态相同、输入全序相同、转移确定。</p>
+<h3>甲 3｜2PC 为什么会把支付卡住</h3>
+<p>订单和库存必须同时成功或同时取消。第一阶段协调者发 Prepare，每方检查资源、持久化准备记录、保留锁，投 Yes 或 No。第二阶段只有收齐 Yes 才能决定提交；有 No 或未收齐而决定中止时，记录并通知 Abort。协调者持久化最终决定后再通知，各方执行并释放资源。</p>
+<p><strong>得分关键是站在已经投 Yes 的参与者视角。</strong> 它尚未得知决定，协调者崩溃或失联，又不能从其他参与者得知确定结果。此时有两个它无法区分的世界：</p>
+<ul><li>别人投了 No，事务应中止。自己贸然提交就破坏原子性。</li><li>大家都投了 Yes，协调者已让另一方提交。自己贸然回滚也破坏原子性。</li></ul>
+<p>所以只能等待可靠决定，期间锁和连接被占，其他请求排队、超时、重试，支付吞吐与可用性下降。<strong>还没有承诺 Yes 的节点可以拒绝；已经得知最终决定的可照办。</strong> 不能笼统说协调者一出故障就全体回滚。原子提交要求每个参与方都同意才能提交；共识要求正确节点决定同一个有效提案，不要求所有初始提案相同。</p>
+<h3>重试与删除｜三个反例</h3>
+<p>扣款已生效但响应丢失，重试 <code>余额减 10</code> 会再扣。至少一次允许重复，至多一次允许零次；至多一次也可用请求 ID 去重实现。要做一次业务效果，可用唯一订单号，把去重记录与扣款放在同一原子事务。幂等指重复效果等同一次，如设状态为已支付，不表示消息只传一次。删除时直接抹掉，离线旧副本可能让记录复活，故保留带版本的删除标记（墓碑）直到安全清理。</p></div></section><section class="section prose" aria-labelledby="chapter-9"><div class="section-heading"><span class="section-number">09</span><h2 id="chapter-9">08　CAP 与 CRDT｜用一次断网推导答案</h2></div><div class="prose"><p>A、B 失联，原值 0。A 接受写 1 并返回成功。之后客户端向 B 读。B 无法判断 A 到底写过没有：返回 0 可能违反线性一致；等网络恢复又无法保证分区一直持续时仍能完成请求。<strong>分区发生时，不能同时保证 C 和 A。</strong> C 是线性一致，A 是每个送到非故障节点的请求最终得到符合接口的正常响应，P 是允许网络分区这种故障。直接报错不算满足 A。</p>
+<p>库存不可超卖，可让缺少多数的一侧拒绝写，偏 CP；允许短期不准的点赞数可两边先收，稍后合并，偏 AP。没有分区时不必刻意牺牲一项。CAP 的 A 也不是年可用率公式。</p>
+<p><strong>强最终一致</strong>强调收到同一组更新的副本有同一状态，且更新最终传播到所有正确副本。LWW 按时间戳及平局规则留一个值，可能丢并发写；多值寄存器保留并发冲突交给应用处理。</p>
+<p><strong>状态型 CRDT</strong> 的合并满足交换、结合、幂等，分别抵抗换序、换分组、重复。例：两个节点各自只增自己的格子，[2,0] 和 [0,3] 逐格取最大得 [2,3]，总数 5。再收到 [2,0] 仍是 5；把总数直接相加会重复算。操作型传播操作，要求并发操作可交换，通常还要可靠、去重及必要的因果交付。</p></div></section><section class="section prose" aria-labelledby="chapter-10"><div class="section-heading"><span class="section-number">10</span><h2 id="chapter-10">09　闭卷模拟｜单选 25 × 2 分</h2></div><div class="prose"><p>每题只有一个最佳答案。先在纸上写 1–25 的字母，再做大题，最后去 11 节批改。遇到不会的题也写一个理由，区分真正掌握和猜对。</p>
+<p><strong>01</strong>　把 100 TB 硬盘装车隔天送达，最能说明什么？ A 高带宽必低延迟　B 高吞吐可伴随高时延　C 数据越多延迟越低　D 无通信开销</p>
+<p><strong>02</strong>　远程调用无法直接传本地指针供对方使用，因为：A 指针总为 0　B 网络只能发文本　C 地址空间独立　D 函数不能序列化参数</p>
+<p><strong>03</strong>　全年 365 天，99.99% 可用率对应约多少分钟停机？ A 5.26　B 525.6　C 8.76　D 52.56</p>
+<p><strong>04</strong>　纯异步网络请求超时，可确定什么？ A 未在期限内收到响应　B 对端崩溃　C 请求丢失　D 服务端未执行</p>
+<p><strong>05</strong>　经典无签名拜占庭模型，容忍 3 个任意故障，最少节点？ A 7　B 9　C 10　D 13</p>
+<p><strong>06</strong>　最适合测量同一台机器上一次 RPC 耗时的是：A 对端墙钟减本地墙钟　B 本地单调钟之差　C 逻辑钟之差　D UTC 日期差必然准确</p>
+<p><strong>07</strong>　NTP 四时刻依次 10、45、55、80 ms，服务器相对客户端的偏移为：A −5　B 30　C 60　D +5 ms</p>
+<p><strong>08</strong>　某进程 L=9 收到时间戳 4 的消息，之后立即发送，发出的时间戳为：A 11　B 10　C 6　D 9</p>
+<p><strong>09</strong>　事件 X=[2,1,0]，Y=[1,2,0]。关系是：A X→Y　B Y→X　C 并发　D 同一事件</p>
+<p><strong>10</strong>　哪项必成立？ A 全序必因果　B FIFO 必因果　C 因果必全序　D 因果必 FIFO</p>
+<p><strong>11</strong>　P3 本地交付向量 [1,2,0]，哪条可立即交付？ A P1:[2,3,0]　B P2:[1,3,0]　C P2:[1,4,0]　D P1:[1,2,0]</p>
+<p><strong>12</strong>　无其他操作穿插，哪个天然幂等？ A 把开关设为开　B 反转开关　C 余额加 1　D 列表追加一行</p>
+<p><strong>13</strong>　N=8、W=5，保证读写相交的最小 R？ A 2　B 3　C 4　D 5</p>
+<p><strong>14</strong>　用户读到版本 8 后又读到版本 6，直接违反哪条？ A 最终一致　B 单调读　C 仅写幂等　D 至少一次</p>
+<p><strong>15</strong>　哪个属于反熵？ A 查询时修复　B 选举主节点　C 回滚事务　D 后台周期性比较副本</p>
+<p><strong>16</strong>　2PC 最典型的不确定状态是：A 已收到 Abort　B 已投 No　C 已投 Yes 但无法查明决定　D 已执行 Commit</p>
+<p><strong>17</strong>　ABD 查询到仅一台拥有的更新版本，返回前应：A 写回并等待多数确认　B 立即返回　C 删除新版　D 只写客户端缓存</p>
+<p><strong>18</strong>　实现确定性状态机复制，哪项最可能破坏一致？ A 相同初态　B 每台独立读取本地墙钟作为结果　C 相同命令次序　D 确定性计算</p>
+<p><strong>19</strong>　单向环 8 个节点，发起者沿箭头到最大号距离 3，完整公告，总消息数？ A 16　B 23　C 11　D 19</p>
+<p><strong>20</strong>　同步完整广播取并集，至多 2 次崩溃，按课堂算法保证一致用几轮？ A 1　B 2　C 3　D 5</p>
+<p><strong>21</strong>　网络分区时少数侧拒绝服务以避免旧读，牺牲什么？ A A（可用性）　B C　C P　D 原子性</p>
+<p><strong>22</strong>　状态型 CRDT 能抵抗同一状态重复合并，直接靠：A 交换律　B 结合律　C 全序　D 幂等性</p>
+<p><strong>23</strong>　GFS 客户端已取得块位置，通常向谁读取数据？ A Master　B ChunkServer　C 定序器　D 其他客户端</p>
+<p><strong>24</strong>　局部合并后某词的 values 是 [&quot;4&quot;,&quot;2&quot;,&quot;1&quot;]，词频多少？ A 3　B 421　C 7　D 4</p>
+<p><strong>25</strong>　多所医院共用仅向这些成员开放、满足共同合规要求的云，部署模型是：A 社区云　B 公有云　C SaaS　D PaaS</p></div></section><section class="section prose" aria-labelledby="chapter-11"><div class="section-heading"><span class="section-number">11</span><h2 id="chapter-11">10　闭卷模拟｜大题 5 × 10 分</h2></div><div class="prose"><h3>一　两套时间戳</h3>
+<p>三进程全零。a：P2 本地；b：P1 向 P3 发 x；c：P2 向 P3 发 y；d：P3 先收 y；e：P3 再收 x；f：P3 发 z 给 P1；g：P1 收 z。写每一步发生进程的 L 和 V，判断 b 与 c、b 与 d 的因果关系。</p>
+<h3>二　因果交付</h3>
+<p>P3 的交付向量为 [1,1,0]。消息按 X、Y、Z 到达：X 来自 P1，带 [3,2,0]；Y 来自 P2，带 [1,2,0]；Z 来自 P1，带 [2,1,0]。每到一条都检查缓冲区，写交付顺序与中间向量。若只用 FIFO，X 初到能否交付？若 Z 先于 Y 交付，是否一定违反因果序？</p>
+<h3>三　选举与证明</h3>
+<p>顺时针环 6→1→4→8→3→5→6，由 5 发起，写胜者、两类消息各多少条、最大消息数如何达到。另在同步可靠网络中至多两节点崩溃停止，设计共识并证明。</p>
+<h3>四　Go 代码补全</h3>
+<p>按非空单词切好 words，统计大写 S 开头的词频。KeyValue 两字段都是字符串。补齐五个空。若某词在两个分片各出现两次，局部合并后写出对应 values 和返回值。</p>
+<pre><code>var out []KeyValue
+for _, w := range words {
+    if !strings.HasPrefix(w, ①) { continue }
+    out = ②(out, KeyValue{Key: w, Value: ③})
+}
+// 以下为 reduceF 内部
+sum := 0
+for _, v := range values {
+    n, _ := ④(v)
+    sum += n
+}
+return ⑤(sum)</code></pre>
+<h3>五　云模型</h3>
+<p>学校把学籍数据放在校方专用云，选课高峰把无状态查询服务扩到与其互联的公有云。判整体部署并给两个理由。再判断：实验室租虚拟机自装驱动；社团只上传应用代码；教务处订阅在线会议软件。各是什么服务？写出依据。</p></div></section><section class="section prose" aria-labelledby="chapter-12"><div class="section-heading"><span class="section-number">12</span><h2 id="chapter-12">11　对答案｜错一道，回到对应节重做</h2></div><div class="prose"><p><strong>单选速核</strong>　01–05 B C D A C　/　06–10 B D A C D　/　11–15 B A C B D　/　16–20 C A B D C　/　21–25 A D B C A</p>
+<div class="table-scroll"><table><thead><tr><th>题号</th><th>判分理由</th><th>回看</th></tr></thead><tbody><tr><td>01–03</td><td>吞吐和延迟是两个量；远端不共享指针所指内存；525600×0.0001=52.56 分钟</td><td>06</td></tr><tr><td>04–05</td><td>超时不揭示原因；3×3+1=10</td><td>06、03</td></tr><tr><td>06–07</td><td>墙钟可能回拨；(35−25)/2=+5，60 是往返延迟</td><td>06</td></tr><tr><td>08–09</td><td>先收得 10 再发 11；一格大一格小，向量不可比</td><td>01</td></tr><tr><td>10–11</td><td>同源先后也是因果；A 缺依赖，C 跳号，D 是旧号，仅 B 通过两关</td><td>02</td></tr><tr><td>12–13</td><td>反复设为开与一次相同；R&gt;8−5，不能取 3</td><td>07</td></tr><tr><td>14–15</td><td>读版本倒退直接违背单调读；后台主动校验是反熵</td><td>07</td></tr><tr><td>16–17</td><td>承诺后不知结果才两难；写回使下次多数读能碰到新版本或更高版本</td><td>07</td></tr><tr><td>18–20</td><td>墙钟引入非确定性；3+8+8=19；2+1=3 轮</td><td>07、03</td></tr><tr><td>21–22</td><td>拒绝正常响应牺牲 A；重复合并不变即幂等</td><td>08</td></tr><tr><td>23–25</td><td>数据直读块节点；4+2+1=7；特定组织群共同专用是社区云</td><td>04、05</td></tr></tbody></table></div>
+<h3>一｜标量 3 分，向量 5 分，关系 2 分</h3>
+<pre><code>a  P2  1  [0,1,0]
+b  P1  1  [1,0,0]
+c  P2  2  [0,2,0]
+d  P3  3  [0,2,1]
+e  P3  4  [1,2,2]
+f  P3  5  [1,2,3]
+g  P1  6  [2,2,3]</code></pre>
+<p>e 接到的是旧时间戳 1，仍按 max(3,1)+1=4。b 与 c、b 与 d 均并发：d 时 P3 还没收到 x，向量第一格仍是 0。题目列在前面不代表存在因果路径。</p>
+<h3>二｜两条件 2 分，顺序及向量 5 分，辨析 3 分</h3>
+<p>X：3≠1+1 且 2&gt;1，先缓存。Y：第二格 2=1+1，其余不超，交付到 [1,2,0]；X 仍缺 P1 的第 2 条。Z：2=1+1 且 1≤2，交付到 [2,2,0]。再查 X 两关都过，变 [3,2,0]。故 Y→Z→X 是本次交付次序。FIFO 也不能让 X 跳过 Z。Y、Z 向量不可比，若变更到达或调度次序，先交 Z 本身不违反因果序。</p>
+<h3>三｜计数 5 分，协议证明 5 分</h3>
+<p>5→6→1→4→8 共 4 跳，8 胜。Election 为 4+6=10，Elected 为 6，共 16。由 3 发起才是最坏 5+6+6=17。共识另做：三轮广播已知集合并取并集，最后取最小值。至多两轮有新崩溃，至少一轮完整交换，轮末存活者集合相同，之后不会分化。选出的值来自提案且一致，三轮后终止。</p>
+<h3>四｜五空各 1.5 分，输入与结果 2.5 分</h3>
+<p>① <code>&quot;S&quot;</code>　② <code>append</code>　③ <code>&quot;1&quot;</code>　④ <code>strconv.Atoi</code>　⑤ <code>strconv.Itoa</code>。局部合并后 values 是 <code>[&quot;2&quot;,&quot;2&quot;]</code>，返回字符串 <code>&quot;4&quot;</code>。若没合并，会来四个 <code>&quot;1&quot;</code>，答案仍为 <code>&quot;4&quot;</code>。</p>
+<h3>五｜部署理由 4 分，三项各 2 分</h3>
+<p>混合云。专用环境控制学籍访问与审计，公有云弹性承接峰值，互联后业务协同。自装驱动意味着管理虚拟机与系统，IaaS；只传代码由平台管环境，PaaS；直接用会议成品，SaaS。</p></div></section><section class="section prose" aria-labelledby="chapter-13"><div class="section-heading"><span class="section-number">13</span><h2 id="chapter-13">12　进场前｜盖住右列口述一轮</h2></div><div class="prose"><div class="table-scroll"><table><thead><tr><th>提示</th><th>必须能写出来的句子</th></tr></thead><tbody><tr><td>时钟</td><td>收消息标量取大加一；向量逐格取大再加自己；互不可比即并发</td></tr><tr><td>多播</td><td>来源恰好下一条，其他格不超过本地，交付后重新检查缓存</td></tr><tr><td>环与证明</td><td>d+2N；同步崩溃模型 f+1 轮至少一轮无人新崩溃</td></tr><tr><td>Go</td><td>append 记得接返回值；Atoi 变整数，累加后 Itoa 变字符串</td></tr><tr><td>云</td><td>租机器、传代码、用成品；独用、公众、特定共同体、异云协作</td></tr><tr><td>NTP</td><td>外差减内差；两次 B 减 A 求平均；T4 加偏移</td></tr><tr><td>副本</td><td>W+R&gt;N；可活节点数给仲裁上界；交集不自动等于线性一致</td></tr><tr><td>2PC / ABD</td><td>投 Yes 后不知决定，不能单独撤销；读到半写新版，回写多数防止倒退</td></tr><tr><td>CAP / CRDT</td><td>断网时旧读或等待；状态合并交换、结合、幂等</td></tr></tbody></table></div>
+<p><strong>最后一次自查：</strong> 能不能不看公式解释“为什么 3+2=5 仍不够”“为什么 P3 交付消息后第三格没加一”“为什么只有一台看见新值也会害第二次读”？讲不清就回 07、02、07 节重画集合和向量。</p></div></section></article></main></div>
+<footer class="footer"><span>研究简报</span><span>请结合来源原文与材料局限阅读</span></footer></div><script type="text/javascript" src="/accessproxy_statics/h5_fp.js" defer></script>
+<script type="text/javascript" src="/accessproxy_statics/wm.js" defer></script>
+</body></html>
